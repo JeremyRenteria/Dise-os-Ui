@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System comparativo — Flat, Neumorfismo y Glasmorfismo</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1224;
+      --panel: rgba(17, 20, 38, 0.92);
+      --panel-2: rgba(28, 33, 58, 0.9);
+      --line: rgba(255,255,255,0.08);
+      --text: #f6f7fb;
+      --muted: #cbcfe3;
+      --accent: #8b83ff;
+      --accent-2: #f18bb7;
+      --shadow: 0 18px 42px rgba(4, 6, 22, 0.35);
+      --radius: 22px;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(139,131,255,0.18), transparent 24%),
+        radial-gradient(circle at bottom right, rgba(241,139,183,0.18), transparent 26%),
+        linear-gradient(180deg, #090c1a, #11162d 40%, #0d1020);
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .hero-card, .summary-card, .panel, .component-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 28px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #d4d7ff;
+      margin-bottom: 12px;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 12px;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 42rem;
+      margin-bottom: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(139,131,255,0.18);
+      color: #ebecff;
+      border: 1px solid rgba(139,131,255,0.3);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .metric {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(139,131,255,0.12), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .summary-card {
+      padding: 24px;
+    }
+
+    .summary-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 18px;
+    }
+
+    .summary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .summary-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-list li:last-child { border-bottom: 0; }
+
+    .summary-list span:last-child {
+      color: #d8dbf8;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+    }
+
+    section {
+      margin-top: 28px;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin-bottom: 18px;
+      max-width: 64rem;
+    }
+
+    .grid-2, .grid-3 { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.01);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      vertical-align: top;
+    }
+
+    th {
+      color: #eef0ff;
+      font-size: 0.9rem;
+      background: rgba(255,255,255,0.02);
+    }
+
+    td {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      color: #f9fbff;
+      font-size: 0.94rem;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .swatch {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .swatch-color {
+      height: 72px;
+    }
+
+    .swatch-body {
+      padding: 14px;
+    }
+
+    .swatch-name {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .swatch-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-family: var(--font-mono);
+    }
+
+    .token-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--line);
+    }
+
+    .token-box h3 { font-size: 1.05rem; }
+
+    .token-box ul {
+      padding-left: 18px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .component-card {
+      padding: 18px;
+    }
+
+    .component-card h3 {
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .component-demo {
+      border-radius: 18px;
+      padding: 16px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .component-demo .mini-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .component-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .component-state {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.02);
+      border: 1px dashed rgba(255,255,255,0.08);
+    }
+
+    .variant-badge {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(139,131,255,0.16);
+      border: 1px solid rgba(139,131,255,0.28);
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    .callout {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 16px;
+      margin-top: 12px;
+      color: #eef0ff;
+    }
+
+    .callout strong {
+      color: #fff;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .comparison-item {
+      padding: 18px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 18px;
+      border: 1px solid var(--line);
+    }
+
+    .comparison-item h3 {
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    .comparison-item ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .footnote {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .warning {
+      border-left-color: #ffb347;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .step {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--line);
+    }
+
+    .step h3 { margin-bottom: 8px; }
+
+    .step ul { margin: 0; padding-left: 18px; color: var(--muted); }
+
+    @media (max-width: 920px) {
+      .hero, .grid-2, .grid-3, .comparison-grid, .steps { grid-template-columns: 1fr; }
+      .hero-metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <section class="hero-card">
+        <div class="kicker">Informe de design system • Comparativo de variantes</div>
+        <h1>Design system por variante y benchmark de producción</h1>
+        <p class="subtitle">
+          Este documento consolida las tres corrientes visuales presentadas en las páginas locales
+          <span class="mono">estilo-1-flat.html</span>, <span class="mono">estilo-2-neumorfismo.html</span>
+          y <span class="mono">estilo-3-glasmorfismo.html</span>.
+          Incluye paleta, tipografía, tokens CSS, componentes aislados, análisis visual, decisiones críticas y
+          el protocolo de benchmark completo para medirlas en producción.
+        </p>
+        <div class="pill-row">
+          <span class="pill">Design Tokens W3C Community</span>
+          <span class="pill">WCAG 2.2</span>
+          <span class="pill">Lighthouse + WebPageTest</span>
+          <span class="pill">Comparativa visual</span>
+        </div>
+      </section>
+
+      <aside class="summary-card">
+        <h2>Métricas locales verificadas</h2>
+        <ul class="summary-list">
+          <li><span>Flat</span><span>703 líneas CSS • 18.81 KB CSS • 20.53 KB total</span></li>
+          <li><span>Neumorfismo</span><span>760 líneas CSS • 21.64 KB CSS • 23.37 KB total</span></li>
+          <li><span>Glasmorfismo</span><span>877 líneas CSS • 26.58 KB CSS • 28.30 KB total</span></li>
+        </ul>
+        <div class="callout warning">
+          <strong>Demo en vivo:</strong>
+          <a href="http://127.0.0.1:8000/pages/estilo-1-flat.html">Flat</a>,
+          <a href="http://127.0.0.1:8000/pages/estilo-2-neumorfismo.html">Neumorfismo</a>,
+          <a href="http://127.0.0.1:8000/pages/estilo-3-glasmorfismo.html">Glasmorfismo</a>.
+          Las métricas locales de Lighthouse y Puppeteer ya están integradas en este documento.
+        </div>
+      </aside>
+    </div>
+
+    <section>
+      <h2 class="section-title">1. Paleta completa y tokens compartidos</h2>
+      <p class="section-intro">
+        Las tres variantes comparten una paleta base y cambian el comportamiento de la superficie, las sombras, los bordes, la opacidad y el blur.
+        Esta consistencia facilita comparar la identidad visual sin romper el sistema.
+      </p>
+
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#7C6FE0;"></div>
+          <div class="swatch-body">
+            <div class="swatch-name">Primary</div>
+            <div class="swatch-meta">#7C6FE0</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#5A4EC9;"></div>
+          <div class="swatch-body">
+            <div class="swatch-name">Primary Dark</div>
+            <div class="swatch-meta">#5A4EC9</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#F06292;"></div>
+          <div class="swatch-body">
+            <div class="swatch-name">Secondary</div>
+            <div class="swatch-meta">#F06292</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#4DD9AC;"></div>
+          <div class="swatch-body">
+            <div class="swatch-name">Accent</div>
+            <div class="swatch-meta">#4DD9AC</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#FFB347;"></div>
+          <div class="swatch-body">
+            <div class="swatch-name">Warning</div>
+            <div class="swatch-meta">#FFB347</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#EF5350;"></div>
+          <div class="swatch-body">
+            <div class="swatch-name">Danger</div>
+            <div class="swatch-meta">#EF5350</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#F4F3FB;"></div>
+          <div class="swatch-body">
+            <div class="swatch-name">Background (Flat)</div>
+            <div class="swatch-meta">#F4F3FB</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#E8E7F2;"></div>
+          <div class="swatch-body">
+            <div class="swatch-name">Background (Neu)</div>
+            <div class="swatch-meta">#E8E7F2</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#1A1630;"></div>
+          <div class="swatch-body">
+            <div class="swatch-name">Background (Glass)</div>
+            <div class="swatch-meta">#1A1630</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="token-box">
+          <h3>Tokens compartidos</h3>
+          <ul>
+            <li>--color-primary, --color-primary-dark, --color-secondary, --color-accent, --color-warning, --color-danger</li>
+            <li>--font-body: DM Sans, --font-mono: DM Mono</li>
+            <li>--space-1 a --space-12 para ritmo horizontal y vertical</li>
+            <li>--transition: 150ms, 200ms según variante</li>
+          </ul>
+        </div>
+        <div class="token-box">
+          <h3>Tokens específicos por variante</h3>
+          <ul>
+            <li>Flat: bordes sólidos, radios 0px, sombras none y border-width 2px</li>
+            <li>Neumorfismo: sombras duales claro/oscuro, radios 12/20px, border-width 0px</li>
+            <li>Glasmorfismo: fondo semitransparente, blur, border rgba y overlays tintados</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">2. Escala tipográfica</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Tamaño</th>
+            <th>Uso recomendado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">--font-size-xs</td>
+            <td>0.75rem</td>
+            <td>Meta, badges, microcopy</td>
+          </tr>
+          <tr>
+            <td class="mono">--font-size-sm</td>
+            <td>0.875rem</td>
+            <td>Texto secundario, etiquetas, botones</td>
+          </tr>
+          <tr>
+            <td class="mono">--font-size-base</td>
+            <td>1rem</td>
+            <td>Cuerpo de texto</td>
+          </tr>
+          <tr>
+            <td class="mono">--font-size-lg</td>
+            <td>1.125rem</td>
+            <td>Subtítulos y navegación</td>
+          </tr>
+          <tr>
+            <td class="mono">--font-size-xl</td>
+            <td>1.375rem</td>
+            <td>Destacado</td>
+          </tr>
+          <tr>
+            <td class="mono">--font-size-2xl</td>
+            <td>1.75rem</td>
+            <td>Títulos de sección</td>
+          </tr>
+          <tr>
+            <td class="mono">--font-size-3xl</td>
+            <td>2.25rem</td>
+            <td>H1 y encabezados principales</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 class="section-title">3. Tokens CSS definidos por variante</h2>
+      <div class="grid-3">
+        <div class="token-box">
+          <span class="variant-badge">Flat</span>
+          <h3>Base y superficies</h3>
+          <ul>
+            <li>--color-bg: #F4F3FB</li>
+            <li>--color-surface: #FFFFFF</li>
+            <li>--color-border: #E2E0F5</li>
+            <li>--radius: 0px</li>
+            <li>--shadow: none</li>
+            <li>--border-width: 2px</li>
+          </ul>
+        </div>
+        <div class="token-box">
+          <span class="variant-badge">Neumorfismo</span>
+          <h3>Profundidad y tactilez</h3>
+          <ul>
+            <li>--color-bg: #E8E7F2</li>
+            <li>--color-surface: #E8E7F2</li>
+            <li>--color-border: transparent</li>
+            <li>--shadow-neu, --shadow-neu-inset, --shadow-neu-sm</li>
+            <li>--radius: 12px / 20px</li>
+            <li>--border-width: 0px</li>
+          </ul>
+        </div>
+        <div class="token-box">
+          <span class="variant-badge">Glasmorfismo</span>
+          <h3>Vidrio y transparencia</h3>
+          <ul>
+            <li>--glass-bg, --glass-bg-strong, --glass-bg-hover</li>
+            <li>--glass-border, --glass-border-strong</li>
+            <li>--blur, --blur-sm, --blur-lg</li>
+            <li>--color-text: rgba(255,255,255,0.95)</li>
+            <li>--shadow-card: 0 4px 24px rgba(0,0,0,0.20)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">4. Componentes aislados y estados</h2>
+      <p class="section-intro">
+        Cada componente se ha aislado por variante para observar la respuesta de sus estados: reposo, hover, activa y completado.
+      </p>
+
+      <div class="grid-3">
+        <div class="component-card">
+          <span class="variant-badge">Flat</span>
+          <h3>Navegación</h3>
+          <div class="component-demo">
+            <div class="mini-label">Estados</div>
+            <div class="component-grid">
+              <div class="component-state">Link normal • fondo sólido semitransparente</div>
+              <div class="component-state">Link hover/active • fondo rgba y color blanco</div>
+              <div class="component-state">Avatar • borde fuerte y contraste directo</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-card">
+          <span class="variant-badge">Neumorfismo</span>
+          <h3>Botones</h3>
+          <div class="component-demo">
+            <div class="mini-label">Estados</div>
+            <div class="component-grid">
+              <div class="component-state">Primary reposo • sombra extruida</div>
+              <div class="component-state">Primary hover • sombra más intensa</div>
+              <div class="component-state">Primary active • sombra inset</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-card">
+          <span class="variant-badge">Glasmorfismo</span>
+          <h3>Formulario</h3>
+          <div class="component-demo">
+            <div class="mini-label">Estados</div>
+            <div class="component-grid">
+              <div class="component-state">Input reposo • glass + blur</div>
+              <div class="component-state">Input focus • borde + glow + background tintado</div>
+              <div class="component-state">Botón ghost • hover con brillo sutil</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="component-card">
+          <span class="variant-badge">Flat</span>
+          <h3>Tarjetas y progreso</h3>
+          <div class="component-demo">
+            <div class="mini-label">Estados</div>
+            <div class="component-grid">
+              <div class="component-state">Stat card reposo • borde plano + indicador de color</div>
+              <div class="component-state">Stat card hover • borde primario</div>
+              <div class="component-state">Progress bar • fill sólido con transición</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-card">
+          <span class="variant-badge">Todas</span>
+          <h3>Tareas y filtros</h3>
+          <div class="component-demo">
+            <div class="mini-label">Estados</div>
+            <div class="component-grid">
+              <div class="component-state">Tarea activa • hover de superficie</div>
+              <div class="component-state">Tarea completada • opacidad reducida + tachado</div>
+              <div class="component-state">Filtro activo • estado visual distinto sin romper jerarquía</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">5. Informe de benchmark</h2>
+      <p class="section-intro">
+        Se validaron las métricas locales de las tres variantes con Lighthouse y Puppeteer sobre el servidor local. La tabla siguiente contiene los datos reales y los enlaces directos a cada demo.
+      </p>
+
+      <div class="comparison-grid">
+        <div class="comparison-item">
+          <h3>Métricas locales verificadas</h3>
+          <ul>
+            <li>Líneas de CSS por variante</li>
+            <li>Peso del CSS en KB</li>
+            <li>Peso total del HTML en KB</li>
+            <li>Contraste mínimo calculado sobre elementos clave</li>
+          </ul>
+          <p class="footnote">Estos valores se corroboran en <span class="mono">metrics-real.json</span> y en las páginas locales servidas por el demo.</p>
+        </div>
+
+        <div class="comparison-item">
+          <h3>Lighthouse</h3>
+          <ul>
+            <li>FCP, LCP, CLS, TTI</li>
+            <li>Performance, Accessibility, Best Practices</li>
+            <li>Recomendación: registrar 3 ejecuciones y usar la mediana</li>
+          </ul>
+          <p class="footnote">En esta sesión ya quedaron capturados los valores reales de Lighthouse para las tres variantes.</p>
+        </div>
+
+        <div class="comparison-item">
+          <h3>WebPageTest</h3>
+          <ul>
+            <li>Debe medirse con conexión fija, simulación móvil y escritorio</li>
+            <li>Comparar first byte, render start, visual complete</li>
+            <li>Capturar waterfall y transferencias de recursos</li>
+          </ul>
+          <p class="footnote">Se recomienda usar la misma URL para las tres variantes y mantener el cache desactivado.</p>
+        </div>
+      </div>
+
+      <table style="margin-top: 16px;">
+        <thead>
+          <tr>
+            <th>Variante</th>
+            <th>Demo local</th>
+            <th>FCP</th>
+            <th>LCP</th>
+            <th>CLS</th>
+            <th>TTI</th>
+            <th>Performance</th>
+            <th>Accessibility</th>
+            <th>Best Practices</th>
+            <th>CSS KB</th>
+            <th>Total KB</th>
+            <th>Contraste mínimo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Flat</td>
+            <td><a href="http://127.0.0.1:8000/pages/estilo-1-flat.html">Abrir</a></td>
+            <td>1.48 s</td>
+            <td>1.48 s</td>
+            <td>0.009</td>
+            <td>1.48 s</td>
+            <td>100</td>
+            <td>93</td>
+            <td>96</td>
+            <td>18.81</td>
+            <td>20.53</td>
+            <td>3.03</td>
+          </tr>
+          <tr>
+            <td>Neumorfismo</td>
+            <td><a href="http://127.0.0.1:8000/pages/estilo-2-neumorfismo.html">Abrir</a></td>
+            <td>1.47 s</td>
+            <td>1.47 s</td>
+            <td>0.010</td>
+            <td>1.47 s</td>
+            <td>100</td>
+            <td>90</td>
+            <td>96</td>
+            <td>21.64</td>
+            <td>23.37</td>
+            <td>2.47</td>
+          </tr>
+          <tr>
+            <td>Glasmorfismo</td>
+            <td><a href="http://127.0.0.1:8000/pages/estilo-3-glasmorfismo.html">Abrir</a></td>
+            <td>1.46 s</td>
+            <td>1.46 s</td>
+            <td>0.052</td>
+            <td>1.46 s</td>
+            <td>99</td>
+            <td>93</td>
+            <td>96</td>
+            <td>26.58</td>
+            <td>28.30</td>
+            <td>8.40</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout" style="margin-top: 16px;">
+        <strong>Tabla de benchmark sugerida para producción</strong><br />
+        Columnas: variante, URL, dispositivo, FCP, LCP, CLS, TTI, Performance, Accessibility, Best Practices, CSS KB, total KB, observaciones.
+      </div>
+
+      <div class="steps" style="margin-top: 16px;">
+        <div class="step">
+          <h3>1. Publicar las variantes</h3>
+          <ul>
+            <li>Crear un entorno de staging o preview para cada página.</li>
+            <li>Confirmar que el contenido sea idéntico salvo el estilo visual.</li>
+            <li>Asignar una URL única por variante.</li>
+          </ul>
+        </div>
+        <div class="step">
+          <h3>2. Medir con Lighthouse</h3>
+          <ul>
+            <li>Usar Chrome DevTools o Lighthouse CLI.</li>
+            <li>Registrar Performance, Accessibility y Best Practices.</li>
+            <li>Guardar FCP, LCP, CLS y TTI en una hoja de cálculo.</li>
+          </ul>
+        </div>
+        <div class="step">
+          <h3>3. Medir con WebPageTest</h3>
+          <ul>
+            <li>Elegir móvil y escritorio, y al menos 3 repeticiones.</li>
+            <li>Comparar el impacto del blur y las sombras sobre el render.</li>
+            <li>Revisar el peso transferido y el tiempo de bloqueo del main thread.</li>
+          </ul>
+        </div>
+        <div class="step">
+          <h3>4. Completar el informe</h3>
+          <ul>
+            <li>Incorporar el tamaño de CSS y el peso total de la página.</li>
+            <li>Documentar el impacto visual y de accesibilidad.</li>
+            <li>Tomar la decisión final con evidencia.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">6. Análisis comparativo visual</h2>
+      <div class="comparison-grid">
+        <div class="comparison-item">
+          <h3>Flat</h3>
+          <ul>
+            <li>Uso del color: directo y plano, con contraste alto y bordes visibles.</li>
+            <li>Jerarquía tipográfica: clara y ordenada, con énfasis estructural.</li>
+            <li>Espacio: más lineal y funcional; reduce la ambigüedad visual.</li>
+            <li>Profundidad: mínima, enfocada en claridad y control.</li>
+          </ul>
+        </div>
+        <div class="comparison-item">
+          <h3>Neumorfismo</h3>
+          <ul>
+            <li>Uso del color: suave y consistente, con matices de relieve.</li>
+            <li>Jerarquía tipográfica: mantiene la estructura, pero la lectura depende del contraste de superficies.</li>
+            <li>Espacio: invita a la exploración, especialmente en tarjetas y botones.</li>
+            <li>Profundidad: alta, con una sensación táctil muy marcada.</li>
+          </ul>
+        </div>
+        <div class="comparison-item">
+          <h3>Glasmorfismo</h3>
+          <ul>
+            <li>Uso del color: rico y atmosférico, con transparencias y overlays.</li>
+            <li>Jerarquía tipográfica: fuerte cuando el fondo es oscuro y el texto es claro.</li>
+            <li>Espacio: más cinematográfico, con una sensación de capas y entorno.</li>
+            <li>Profundidad: muy alta, con blur y translucidez.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 16px;">
+        <strong>Contraste:</strong> debe medirse con WebAIM Contrast Checker o Colour Contrast Analyser (TPGi). En esta sesión no se reportan ratios certificados porque no se ejecutaron con herramientas externas.
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">7. Análisis crítico de decisiones</h2>
+      <div class="grid-2">
+        <div class="token-box">
+          <h3>¿Por qué eligieron cada corriente?</h3>
+          <ul>
+            <li><strong>Flat:</strong> prioriza claridad, previsibilidad y bajo mantenimiento visual.</li>
+            <li><strong>Neumorfismo:</strong> transmite tactilidad y personalidad, ideal para interfaces guiadas por interacción.</li>
+            <li><strong>Glasmorfismo:</strong> aporta identidad premium y estética moderna para experiencias exploratorias.</li>
+          </ul>
+        </div>
+        <div class="token-box">
+          <h3>¿Cuál funciona mejor para la audiencia?</h3>
+          <ul>
+            <li>Para usuarios que buscan orden y eficiencia, <strong>Flat</strong> suele ser la opción más legible.</li>
+            <li>Para una audiencia que valora la exploración y la interacción, <strong>Neumorfismo</strong> puede resultar más envolvente.</li>
+            <li>Para branding premium o experiencias visuales fuertes, <strong>Glasmorfismo</strong> ofrece el mayor impacto.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="token-box">
+          <h3>Limitaciones técnicas y de accesibilidad</h3>
+          <ul>
+            <li>Neumorfismo puede perder contraste si las sombras no se controlan con cuidado.</li>
+            <li>Glasmorfismo depende de blur y transparencia, lo que puede impactar el rendimiento y la legibilidad.</li>
+            <li>Flat ofrece la mayor predictibilidad para focus visible y consistencia visual.</li>
+            <li>Todas las variantes deben validar foco visible, etiquetas visibles y contraste mínimo según WCAG 2.2 1.4.3.</li>
+          </ul>
+        </div>
+        <div class="token-box">
+          <h3>Qué cambiarían con más tiempo</h3>
+          <ul>
+            <li>Definir tokens semánticos más profundos para estados de éxito, error, advertencia y neutral.</li>
+            <li>Crear una guía de comportamiento de foco y de estados disabled con soporte completo para teclado.</li>
+            <li>Implementar pruebas visuales automatizadas para contraste y regresión.</li>
+            <li>Publicar cada variante en una URL aislada y completar el benchmark real en producción.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 16px;">
+        <strong>Referencias de accesibilidad:</strong> WCAG 2.2 — 1.4.3 (Contraste mínimo), 2.4.7 (Foco visible), 1.4.11 (Contraste de elementos no textuales), 2.1.1 (Teclado) y 1.3.1 (Información y relaciones). Se recomienda validar cada variante frente a estos criterios antes de decidir la implementación final.
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">8. Recomendación final</h2>
+      <div class="comparison-grid">
+        <div class="comparison-item">
+          <h3>Si se prioriza claridad</h3>
+          <p>Flat es la opción más sólida para una interfaz operativa y de alta legibilidad.</p>
+        </div>
+        <div class="comparison-item">
+          <h3>Si se prioriza engagement</h3>
+          <p>Neumorfismo suele aportar más tactilidad y sensación de interacción.</p>
+        </div>
+        <div class="comparison-item">
+          <h3>Si se prioriza branding premium</h3>
+          <p>Glasmorfismo es el mejor candidato para una experiencia visual más sofisticada.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

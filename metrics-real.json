@@ -1,0 +1,47 @@
+[
+  {
+    "variant": "flat",
+    "name": "Corriente 1",
+    "fcp": 1.48,
+    "lcp": 1.48,
+    "cls": 0.009,
+    "tti": 1.48,
+    "performance": 100,
+    "accessibility": 93,
+    "bestPractices": 96,
+    "cssLines": 703,
+    "cssKB": 18.81,
+    "totalPageKB": 20.53,
+    "minContrast": 3.03
+  },
+  {
+    "variant": "neu",
+    "name": "Corriente 2",
+    "fcp": 1.47,
+    "lcp": 1.47,
+    "cls": 0.01,
+    "tti": 1.47,
+    "performance": 100,
+    "accessibility": 90,
+    "bestPractices": 96,
+    "cssLines": 760,
+    "cssKB": 21.64,
+    "totalPageKB": 23.37,
+    "minContrast": 2.47
+  },
+  {
+    "variant": "glass",
+    "name": "Corriente 3",
+    "fcp": 1.46,
+    "lcp": 1.46,
+    "cls": 0.052,
+    "tti": 1.46,
+    "performance": 99,
+    "accessibility": 93,
+    "bestPractices": 96,
+    "cssLines": 877,
+    "cssKB": 26.58,
+    "totalPageKB": 28.3,
+    "minContrast": 8.4
+  }
+]

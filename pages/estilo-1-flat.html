@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Flat Design</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/1-flat.css">
+
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVEGACIÓN
+  ============================================================ -->
+  <nav class="nav" role="navigation" aria-label="Navegación principal">
+    <a href="#" class="nav__brand" aria-label="TaskFlow inicio">
+      <div class="nav__logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 18 18"><path d="M2 4h14v2H2zm0 4h10v2H2zm0 4h7v2H2z"/></svg>
+      </div>
+      <span class="nav__brand-name">TaskFlow</span>
+      <span class="nav__badge">FLAT</span>
+    </a>
+
+    <ul class="nav__links" role="list">
+      <li><a href="#" class="nav__link nav__link--active" aria-current="page">Tareas</a></li>
+      <li><a href="#" class="nav__link">Proyectos</a></li>
+      <li><a href="#" class="nav__link">Equipo</a></li>
+      <li><a href="#" class="nav__link">Reportes</a></li>
+    </ul>
+
+    <div class="nav__user">
+      <span class="nav__username">Ana García</span>
+      <div class="nav__avatar" role="button" aria-label="Menú de usuario" tabindex="0">AG</div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       CONTENIDO PRINCIPAL
+  ============================================================ -->
+  <main class="main" id="main-content">
+
+    <!-- Encabezado -->
+    <header class="page-header">
+      <div>
+        <h1 class="page-header__title">Mis <span>Tareas</span></h1>
+        <p class="page-header__subtitle">Semana del 19 — 25 de mayo, 2025</p>
+      </div>
+      <button class="btn btn--primary" onclick="document.getElementById('add-form').scrollIntoView({behavior:'smooth'})">
+        + Nueva Tarea
+      </button>
+    </header>
+
+    <!-- Stats cards -->
+    <section class="stats" aria-label="Resumen de tareas">
+      <article class="stat-card stat-card--total">
+        <div class="stat-card__accent" aria-hidden="true"></div>
+        <p class="stat-card__label">Total</p>
+        <p class="stat-card__value">24</p>
+        <p class="stat-card__change">↑ 3 esta semana</p>
+      </article>
+      <article class="stat-card stat-card--done">
+        <div class="stat-card__accent" aria-hidden="true"></div>
+        <p class="stat-card__label">Completadas</p>
+        <p class="stat-card__value">14</p>
+        <p class="stat-card__change stat-card__change--up">↑ 58% completado</p>
+      </article>
+      <article class="stat-card stat-card--progress">
+        <div class="stat-card__accent" aria-hidden="true"></div>
+        <p class="stat-card__label">En progreso</p>
+        <p class="stat-card__value">7</p>
+        <p class="stat-card__change">Activas ahora</p>
+      </article>
+      <article class="stat-card stat-card--overdue">
+        <div class="stat-card__accent" aria-hidden="true"></div>
+        <p class="stat-card__label">Vencidas</p>
+        <p class="stat-card__value">3</p>
+        <p class="stat-card__change stat-card__change--down">↓ Requieren atención</p>
+      </article>
+    </section>
+
+    <!-- Barra de progreso -->
+    <div class="progress-section" role="region" aria-label="Progreso global">
+      <div class="progress-section__header">
+        <span class="progress-section__title">Progreso semanal</span>
+        <span class="progress-section__pct">58%</span>
+      </div>
+      <div class="progress-bar" role="progressbar" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar__fill" style="width: 58%"></div>
+      </div>
+    </div>
+
+    <!-- Grid de tareas + formulario -->
+    <div class="content-grid">
+
+      <!-- Panel de tareas -->
+      <section class="tasks-panel" aria-label="Lista de tareas">
+        <div class="panel__header">
+          <h2 class="panel__title">Tareas activas</h2>
+          <span class="panel__count">7</span>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filtros de tareas">
+          <button class="filter-btn filter-btn--active" onclick="setFilter(this,'all')">Todas</button>
+          <button class="filter-btn" onclick="setFilter(this,'high')">Alta</button>
+          <button class="filter-btn" onclick="setFilter(this,'medium')">Media</button>
+          <button class="filter-btn" onclick="setFilter(this,'low')">Baja</button>
+        </div>
+        <ul class="task-list" id="task-list" role="list" aria-label="Lista de tareas">
+          <!-- Generadas por JS -->
+        </ul>
+      </section>
+
+      <!-- Formulario -->
+      <aside id="add-form" class="form-panel" aria-label="Agregar nueva tarea">
+        <div class="panel__header">
+          <h2 class="panel__title">Nueva tarea</h2>
+        </div>
+        <div class="form__body">
+          <div class="form-group">
+            <label class="form-group__label" for="task-name">Nombre de la tarea</label>
+            <input class="form-group__input" id="task-name" type="text" placeholder="¿Qué hay que hacer?" />
+          </div>
+          <div class="form-group">
+            <label class="form-group__label" for="task-desc">Descripción</label>
+            <textarea class="form-group__textarea" id="task-desc" placeholder="Detalles opcionales..."></textarea>
+          </div>
+          <div class="form-group__row">
+            <div class="form-group">
+              <label class="form-group__label" for="task-priority">Prioridad</label>
+              <select class="form-group__select" id="task-priority">
+                <option value="high">Alta</option>
+                <option value="medium" selected>Media</option>
+                <option value="low">Baja</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-group__label" for="task-category">Categoría</label>
+              <select class="form-group__select" id="task-category">
+                <option value="design">Diseño</option>
+                <option value="dev">Desarrollo</option>
+                <option value="content">Contenido</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-group__label" for="task-date">Fecha límite</label>
+            <input class="form-group__input" id="task-date" type="date" />
+          </div>
+          <button class="btn btn--primary btn--full" onclick="addTask()">Agregar tarea</button>
+          <button class="btn btn--ghost btn--full" onclick="clearForm()">Limpiar</button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <span class="footer__brand">TaskFlow</span>
+    <ul class="footer__links" role="list">
+      <li><a href="#">Docs</a></li>
+      <li><a href="#">API</a></li>
+      <li><a href="#">Privacidad</a></li>
+      <li><a href="#">Soporte</a></li>
+    </ul>
+    <span class="footer__meta">v1.0.0 · Flat Design · 2025</span>
+  </footer>
+
+  <!-- Badge de corriente -->
+  <div class="style-badge" role="note" aria-label="Corriente de diseño activa">Flat Design</div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    const TASKS = [
+      { id:1, name:'Rediseño de pantalla de login',      priority:'high',   category:'design',  date:'2025-05-20', done:false },
+      { id:2, name:'Implementar API de autenticación',   priority:'high',   category:'dev',     date:'2025-05-21', done:false },
+      { id:3, name:'Artículo blog: diseño accesible',    priority:'medium', category:'content', date:'2025-05-22', done:false },
+      { id:4, name:'Revisión de componentes UI',         priority:'medium', category:'design',  date:'2025-05-23', done:true  },
+      { id:5, name:'Optimización de imágenes',           priority:'low',    category:'dev',     date:'2025-05-24', done:true  },
+      { id:6, name:'Newsletter Mayo 2025',               priority:'medium', category:'content', date:'2025-05-25', done:false },
+      { id:7, name:'Tests unitarios módulo de pago',     priority:'high',   category:'dev',     date:'2025-05-19', done:false },
+    ];
+
+    let currentFilter = 'all';
+    let nextId = 8;
+
+    const catLabel = { design:'Diseño', dev:'Desarrollo', content:'Contenido' };
+    const prioLabel = { high:'Alta', medium:'Media', low:'Baja' };
+
+    function formatDate(str) {
+      if (!str) return '';
+      const [y,m,d] = str.split('-');
+      return `${d}/${m}`;
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('task-list');
+      const filtered = currentFilter === 'all'
+        ? TASKS
+        : TASKS.filter(t => t.priority === currentFilter);
+
+      list.innerHTML = filtered.map(t => `
+        <li class="task-item ${t.done ? 'task-item--done' : ''}" data-id="${t.id}" onclick="toggleTask(${t.id})">
+          <div class="task-item__check" role="checkbox" aria-checked="${t.done}" aria-label="Marcar como ${t.done?'pendiente':'completada'}">
+            <svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg>
+          </div>
+          <div class="task-item__body">
+            <p class="task-item__name">${t.name}</p>
+            <div class="task-item__meta">
+              <span class="tag tag--${t.priority}">${prioLabel[t.priority]}</span>
+              <span class="tag tag--${t.category}">${catLabel[t.category]}</span>
+            </div>
+          </div>
+          <span class="task-item__date">${formatDate(t.date)}</span>
+        </li>`).join('');
+    }
+
+    function toggleTask(id) {
+      const t = TASKS.find(x => x.id === id);
+      if (t) { t.done = !t.done; renderTasks(); updateStats(); }
+    }
+
+    function setFilter(btn, filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('filter-btn--active'));
+      btn.classList.add('filter-btn--active');
+      renderTasks();
+    }
+
+    function addTask() {
+      const name = document.getElementById('task-name').value.trim();
+      if (!name) { document.getElementById('task-name').focus(); return; }
+      TASKS.unshift({
+        id: nextId++,
+        name,
+        priority: document.getElementById('task-priority').value,
+        category: document.getElementById('task-category').value,
+        date: document.getElementById('task-date').value,
+        done: false
+      });
+      clearForm();
+      renderTasks();
+      updateStats();
+    }
+
+    function clearForm() {
+      ['task-name','task-desc','task-date'].forEach(id => document.getElementById(id).value = '');
+    }
+
+    function updateStats() {
+      const done    = TASKS.filter(t => t.done).length;
+      const pct     = Math.round((done / TASKS.length) * 100);
+      document.querySelector('.progress-bar__fill').style.width = pct + '%';
+      document.querySelector('.progress-section__pct').textContent = pct + '%';
+      document.querySelector('.stat-card--total .stat-card__value').textContent = TASKS.length;
+      document.querySelector('.stat-card--done .stat-card__value').textContent = done;
+      document.querySelector('.panel__count').textContent = TASKS.filter(t => !t.done).length;
+    }
+
+    renderTasks();
+  </script>
+</body>
+</html>
