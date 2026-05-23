@@ -73,6 +73,26 @@ function extractCssMetrics(filePath) {
   return { lines, bytesKB: Number((bytes / 1024).toFixed(2)) };
 }
 
+function buildDevToolsMetrics(metrics) {
+  const metricMap = new Map(metrics.map((metric) => [metric.name, metric.value]));
+  const navigationStart = metricMap.get('NavigationStart') ?? 0;
+
+  const toSeconds = (name) => Number(((metricMap.get(name) ?? 0) - navigationStart).toFixed(3));
+
+  return {
+    domContentLoaded: toSeconds('DomContentLoaded'),
+    firstMeaningfulPaint: toSeconds('FirstMeaningfulPaint'),
+    layoutDuration: Number((metricMap.get('LayoutDuration') ?? 0).toFixed(3)),
+    recalcStyleDuration: Number((metricMap.get('RecalcStyleDuration') ?? 0).toFixed(3)),
+    scriptDuration: Number((metricMap.get('ScriptDuration') ?? 0).toFixed(3)),
+    taskDuration: Number((metricMap.get('TaskDuration') ?? 0).toFixed(3)),
+    jsHeapUsedKB: Number(((metricMap.get('JSHeapUsedSize') ?? 0) / 1024).toFixed(2)),
+    jsHeapTotalKB: Number(((metricMap.get('JSHeapTotalSize') ?? 0) / 1024).toFixed(2)),
+    layoutCount: Number(metricMap.get('LayoutCount') ?? 0),
+    recalcStyleCount: Number(metricMap.get('RecalcStyleCount') ?? 0),
+  };
+}
+
 async function measureVariant(variant) {
   const launcher = await chromeLauncher.launch({
     chromePath,
@@ -111,6 +131,10 @@ async function measureVariant(variant) {
     });
     const page = await browser.newPage();
     await page.goto(`${baseUrl}${variant.page}`, { waitUntil: 'networkidle2' });
+
+    const client = await page.target().createCDPSession();
+    await client.send('Performance.enable');
+    const devtoolsMetrics = buildDevToolsMetrics((await client.send('Performance.getMetrics')).metrics);
 
     const pageData = await page.evaluate(() => {
       const resources = performance.getEntriesByType('resource');
@@ -206,6 +230,7 @@ async function measureVariant(variant) {
       cssKB: cssMetrics.bytesKB,
       totalPageKB: Number((pageData.transferSize / 1024).toFixed(2)),
       minContrast: Number(pageData.minContrast.toFixed(2)),
+      devtools: devtoolsMetrics,
     };
   } finally {
     await launcher.kill();

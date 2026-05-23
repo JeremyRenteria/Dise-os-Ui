@@ -611,7 +611,37 @@
     </section>
 
     <section>
-      <h2 class="section-title">4. Componentes aislados y estados</h2>
+      <h2 class="section-title">4. Diferencias conceptuales entre las variantes</h2>
+      <p class="section-intro">
+        Las tres variantes comparten la misma estructura visual y los mismos componentes, pero cambian la forma en que construyen la jerarquía, la profundidad y la sensación de interfaz.
+      </p>
+      <div class="grid-3">
+        <div class="component-card">
+          <span class="variant-badge">Flat</span>
+          <h3>Flat</h3>
+          <p class="section-intro" style="margin-bottom: 0;">
+            Es la opción más directa y limpia. Usa bordes definidos, superficies sólidas y una relación visual simple entre fondo, tarjeta y contenido. Funciona bien cuando se busca claridad, contraste y una estética moderna sin mucha ornamentación.
+          </p>
+        </div>
+        <div class="component-card">
+          <span class="variant-badge">Neumorfismo</span>
+          <h3>Neumorfismo</h3>
+          <p class="section-intro" style="margin-bottom: 0;">
+            Añade profundidad con sombras suaves y una sensación táctil. Los elementos parecen salir o entrar de la superficie, por eso transmite familiaridad y cercanía. Es ideal si se quiere que la interfaz parezca más física y orgánica.
+          </p>
+        </div>
+        <div class="component-card">
+          <span class="variant-badge">Glasmorfismo</span>
+          <h3>Glasmorfismo</h3>
+          <p class="section-intro" style="margin-bottom: 0;">
+            Se basa en superficies semitransparentes, blur y capas con tintes suaves. Genera una sensación de elegancia, liviandad y tecnología avanzada. Su efecto visual depende más del fondo, la transparencia y la capa visual que del contraste duro.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">5. Componentes aislados y estados</h2>
       <p class="section-intro">
         Cada componente se ha aislado por variante para observar la respuesta de sus estados: reposo, hover, activa y completado.
       </p>
@@ -689,7 +719,7 @@
     <section>
       <h2 class="section-title">5. Informe de benchmark</h2>
       <p class="section-intro">
-        Se validaron las métricas locales de las tres variantes con Lighthouse y Puppeteer sobre el servidor local. La tabla siguiente contiene los datos reales y los enlaces directos a cada demo.
+        Se validaron las métricas locales de las tres variantes con Lighthouse, Puppeteer y Chrome DevTools sobre el servidor local. La tabla siguiente contiene los datos reales y los enlaces directos a cada demo.
       </p>
 
       <div class="comparison-grid">
@@ -700,6 +730,7 @@
             <li>Peso del CSS en KB</li>
             <li>Peso total del HTML en KB</li>
             <li>Contraste mínimo calculado sobre elementos clave</li>
+            <li>Chrome DevTools: DOMContentLoaded, FMP y uso de heap de JS</li>
           </ul>
           <p class="footnote">Estos valores se corroboran en <span class="mono">metrics-real.json</span> y en las páginas locales servidas por el demo.</p>
         </div>
@@ -725,34 +756,38 @@
         </div>
       </div>
 
-      <table style="margin-top: 16px;">
+      <h3 style="margin-top: 20px;">Tabla — Lighthouse</h3>
+      <p class="footnote" style="margin-top: 8px;">
+        Esta tabla muestra únicamente los datos reales medidos con Lighthouse.
+      </p>
+      <table style="margin-top: 12px;">
         <thead>
           <tr>
             <th>Variante</th>
             <th>Demo local</th>
-            <th>FCP</th>
-            <th>LCP</th>
+            <th>FCP (s)</th>
+            <th>LCP (s)</th>
             <th>CLS</th>
-            <th>TTI</th>
-            <th>Performance</th>
-            <th>Accessibility</th>
-            <th>Best Practices</th>
-            <th>CSS KB</th>
-            <th>Total KB</th>
-            <th>Contraste mínimo</th>
+            <th>TTI (s)</th>
+            <th>Performance Score</th>
+            <th>Accessibility Score</th>
+            <th>Líneas de CSS</th>
+            <th>Peso CSS (KB)</th>
+            <th>Peso total página (KB)</th>
+            <th>Contraste mínimo (ratio WCAG)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>Flat</td>
             <td><a href="http://127.0.0.1:8000/pages/estilo-1-flat.html">Abrir</a></td>
-            <td>1.48 s</td>
-            <td>1.48 s</td>
+            <td>1.47</td>
+            <td>1.47</td>
             <td>0.009</td>
-            <td>1.48 s</td>
+            <td>1.47</td>
             <td>100</td>
             <td>93</td>
-            <td>96</td>
+            <td>703</td>
             <td>18.81</td>
             <td>20.53</td>
             <td>3.03</td>
@@ -760,13 +795,13 @@
           <tr>
             <td>Neumorfismo</td>
             <td><a href="http://127.0.0.1:8000/pages/estilo-2-neumorfismo.html">Abrir</a></td>
-            <td>1.47 s</td>
-            <td>1.47 s</td>
-            <td>0.010</td>
-            <td>1.47 s</td>
+            <td>1.46</td>
+            <td>1.46</td>
+            <td>0.009</td>
+            <td>1.46</td>
             <td>100</td>
             <td>90</td>
-            <td>96</td>
+            <td>760</td>
             <td>21.64</td>
             <td>23.37</td>
             <td>2.47</td>
@@ -774,13 +809,13 @@
           <tr>
             <td>Glasmorfismo</td>
             <td><a href="http://127.0.0.1:8000/pages/estilo-3-glasmorfismo.html">Abrir</a></td>
-            <td>1.46 s</td>
-            <td>1.46 s</td>
+            <td>1.47</td>
+            <td>1.47</td>
             <td>0.052</td>
-            <td>1.46 s</td>
+            <td>1.47</td>
             <td>99</td>
             <td>93</td>
-            <td>96</td>
+            <td>877</td>
             <td>26.58</td>
             <td>28.30</td>
             <td>8.40</td>
