@@ -1,0 +1,760 @@
+
+    /* ============================================================
+       DESIGN TOKENS — NEUMORFISMO / SOFT UI
+       Las superficies parecen extruidas del fondo gracias a las
+       sombras duales (clara + oscura). Sin bordes, sin planos.
+    ============================================================ */
+    :root {
+      /* Colores base — MISMA paleta que Flat y Glass */
+      --color-primary:       #7C6FE0;
+      --color-primary-dark:  #5A4EC9;
+      --color-secondary:     #F06292;
+      --color-accent:        #4DD9AC;
+      --color-warning:       #FFB347;
+      --color-danger:        #EF5350;
+
+      /* Escala de grises */
+      --color-bg:            #E8E7F2;   /* fondo único — todo emerge de él */
+      --color-surface:       #E8E7F2;   /* MISMO que bg en neumorfismo */
+      --color-border:        transparent;
+      --color-text:          #2B2842;
+      --color-text-muted:    #9490B8;
+      --color-text-inverse:  #FFFFFF;
+
+      /* Tokens específicos NEUMORFISMO */
+      --radius:              12px;
+      --radius-sm:           8px;
+      --radius-lg:           20px;
+      --radius-pill:         50px;
+      --border-width:        0px;
+      --border:              none;
+
+      /* Las sombras son el alma del neumorfismo:
+         una sombra clara (luz superior-izquierda) +
+         una sombra oscura (sombra inferior-derecha) */
+      --shadow-light:        #FDFCFF;   /* color claro del fondo */
+      --shadow-dark:         #C8C7D6;   /* versión oscura del fondo */
+
+      /* Elevación extruida (elemento sale del fondo) */
+      --shadow-neu:
+        6px 6px 14px var(--shadow-dark),
+        -6px -6px 14px var(--shadow-light);
+
+      /* Elevación hundida (elemento se presiona hacia adentro) */
+      --shadow-neu-inset:
+        inset 4px 4px 10px var(--shadow-dark),
+        inset -4px -4px 10px var(--shadow-light);
+
+      /* Elevación suave (hover, elementos secundarios) */
+      --shadow-neu-sm:
+        3px 3px 8px var(--shadow-dark),
+        -3px -3px 8px var(--shadow-light);
+
+      /* Elevación activa / presionada */
+      --shadow-neu-pressed:
+        inset 2px 2px 6px var(--shadow-dark),
+        inset -2px -2px 6px var(--shadow-light);
+
+      /* Tipografía */
+      --font-body:           'DM Sans', sans-serif;
+      --font-mono:           'DM Mono', monospace;
+      --font-size-xs:        0.75rem;
+      --font-size-sm:        0.875rem;
+      --font-size-base:      1rem;
+      --font-size-lg:        1.125rem;
+      --font-size-xl:        1.375rem;
+      --font-size-2xl:       1.75rem;
+      --font-size-3xl:       2.25rem;
+
+      /* Espaciado */
+      --space-1:  0.25rem;
+      --space-2:  0.5rem;
+      --space-3:  0.75rem;
+      --space-4:  1rem;
+      --space-5:  1.25rem;
+      --space-6:  1.5rem;
+      --space-8:  2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+
+      --transition: 200ms ease;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-size: var(--font-size-base);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ============================================================
+       NAVEGACIÓN — Extruida del fondo
+    ============================================================ */
+    .nav {
+      background: var(--color-bg);
+      box-shadow: 0 4px 12px var(--shadow-dark), 0 -1px 0 var(--shadow-light);
+      padding: 0 var(--space-8);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav__brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      text-decoration: none;
+    }
+
+    .nav__logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--color-bg);
+      box-shadow: var(--shadow-neu-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav__logo-mark svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--color-primary);
+    }
+
+    .nav__brand-name {
+      font-size: var(--font-size-lg);
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: -0.01em;
+    }
+
+    .nav__badge {
+      font-size: var(--font-size-xs);
+      font-family: var(--font-mono);
+      background: var(--color-bg);
+      color: var(--color-primary);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-neu-sm);
+      font-weight: 600;
+    }
+
+    .nav__links {
+      display: flex;
+      list-style: none;
+      gap: var(--space-2);
+    }
+
+    .nav__link {
+      text-decoration: none;
+      color: var(--color-text-muted);
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-pill);
+      transition: all var(--transition);
+    }
+
+    .nav__link:hover {
+      color: var(--color-text);
+      box-shadow: var(--shadow-neu-sm);
+    }
+
+    .nav__link--active {
+      color: var(--color-primary);
+      box-shadow: var(--shadow-neu-inset);
+    }
+
+    .nav__user {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .nav__avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--color-bg);
+      box-shadow: var(--shadow-neu-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      color: var(--color-secondary);
+      cursor: pointer;
+      transition: box-shadow var(--transition);
+    }
+
+    .nav__avatar:hover {
+      box-shadow: var(--shadow-neu);
+    }
+
+    .nav__username {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       LAYOUT PRINCIPAL
+    ============================================================ */
+    .main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: var(--space-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+
+    /* ============================================================
+       ENCABEZADO DE PÁGINA
+    ============================================================ */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
+
+    .page-header__title {
+      font-size: var(--font-size-3xl);
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .page-header__title span {
+      color: var(--color-primary);
+    }
+
+    .page-header__subtitle {
+      margin-top: var(--space-2);
+      color: var(--color-text-muted);
+      font-size: var(--font-size-sm);
+    }
+
+    /* ============================================================
+       ESTADÍSTICAS — Cards extruidas
+    ============================================================ */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-5);
+    }
+
+    .stat-card {
+      background: var(--color-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-neu);
+      padding: var(--space-6);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow var(--transition);
+    }
+
+    .stat-card:hover {
+      box-shadow:
+        8px 8px 18px var(--shadow-dark),
+        -8px -8px 18px var(--shadow-light);
+    }
+
+    /* Indicador de color: círculo flotante (suave, no borde) */
+    .stat-card__accent {
+      position: absolute;
+      top: var(--space-4);
+      right: var(--space-4);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .stat-card--total    .stat-card__accent { background: var(--color-primary); box-shadow: 0 0 8px var(--color-primary); }
+    .stat-card--done     .stat-card__accent { background: var(--color-accent);  box-shadow: 0 0 8px var(--color-accent);  }
+    .stat-card--progress .stat-card__accent { background: var(--color-warning); box-shadow: 0 0 8px var(--color-warning); }
+    .stat-card--overdue  .stat-card__accent { background: var(--color-danger);  box-shadow: 0 0 8px var(--color-danger);  }
+
+    .stat-card__label {
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-3);
+    }
+
+    .stat-card__value {
+      font-size: var(--font-size-3xl);
+      font-weight: 700;
+      line-height: 1;
+      font-family: var(--font-mono);
+    }
+
+    .stat-card--total    .stat-card__value { color: var(--color-primary); }
+    .stat-card--done     .stat-card__value { color: var(--color-accent); }
+    .stat-card--progress .stat-card__value { color: var(--color-warning); }
+    .stat-card--overdue  .stat-card__value { color: var(--color-danger); }
+
+    .stat-card__change {
+      margin-top: var(--space-3);
+      font-size: var(--font-size-xs);
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+    }
+
+    .stat-card__change--up   { color: var(--color-accent); }
+    .stat-card__change--down { color: var(--color-danger); }
+
+    /* ============================================================
+       BARRA DE PROGRESO — Canal hundido + relleno extruido
+    ============================================================ */
+    .progress-section {
+      background: var(--color-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-neu);
+      padding: var(--space-6);
+    }
+
+    .progress-section__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-5);
+    }
+
+    .progress-section__title {
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+    }
+
+    .progress-section__pct {
+      font-family: var(--font-mono);
+      font-size: var(--font-size-xl);
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    /* Canal hundido */
+    .progress-bar {
+      height: 16px;
+      border-radius: var(--radius-pill);
+      background: var(--color-bg);
+      box-shadow: var(--shadow-neu-inset);
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    /* Relleno: cápsula extruida dentro del canal */
+    .progress-bar__fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+      box-shadow: 2px 0 8px rgba(124,111,224,0.4);
+      transition: width 600ms cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ============================================================
+       GRID PRINCIPAL
+    ============================================================ */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    /* ============================================================
+       PANEL — Base extruida
+    ============================================================ */
+    .tasks-panel,
+    .form-panel {
+      background: var(--color-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-neu);
+      overflow: hidden;
+    }
+
+    .panel__header {
+      padding: var(--space-5) var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel__title {
+      font-size: var(--font-size-base);
+      font-weight: 700;
+      color: var(--color-text);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .panel__count {
+      font-family: var(--font-mono);
+      font-size: var(--font-size-sm);
+      background: var(--color-bg);
+      color: var(--color-primary);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-neu-sm);
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       LISTA DE TAREAS
+    ============================================================ */
+    .task-list { list-style: none; }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-6);
+      margin: var(--space-2) var(--space-4);
+      border-radius: var(--radius);
+      transition: box-shadow var(--transition);
+      cursor: pointer;
+    }
+
+    .task-item:hover {
+      box-shadow: var(--shadow-neu-sm);
+    }
+
+    .task-item--done { opacity: 0.5; }
+
+    /* Checkbox hundido — al marcar, se invierte */
+    .task-item__check {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-sm);
+      background: var(--color-bg);
+      box-shadow: var(--shadow-neu-inset);
+      flex-shrink: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: box-shadow var(--transition), background var(--transition);
+    }
+
+    .task-item--done .task-item__check {
+      box-shadow: var(--shadow-neu-pressed);
+      background: var(--color-accent);
+    }
+
+    .task-item__check svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: white;
+      stroke-width: 2.5;
+      display: none;
+    }
+
+    .task-item--done .task-item__check svg { display: block; }
+
+    .task-item__body { flex: 1; min-width: 0; }
+
+    .task-item__name {
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+      color: var(--color-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .task-item--done .task-item__name {
+      text-decoration: line-through;
+      color: var(--color-text-muted);
+    }
+
+    .task-item__meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-1);
+    }
+
+    /* Tags en neumorfismo: pequeñas píldoras extruidas */
+    .tag {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--color-bg);
+      box-shadow: var(--shadow-neu-sm);
+    }
+
+    /* El color se da solo al texto, no al fondo */
+    .tag--high    { color: var(--color-danger); }
+    .tag--medium  { color: var(--color-warning); }
+    .tag--low     { color: var(--color-accent); }
+    .tag--design  { color: var(--color-primary); }
+    .tag--dev     { color: var(--color-text); }
+    .tag--content { color: var(--color-secondary); }
+
+    .task-item__date {
+      font-size: var(--font-size-xs);
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       FILTROS — Botones que se hunden
+    ============================================================ */
+    .filter-bar {
+      display: flex;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-6) var(--space-4);
+    }
+
+    .filter-btn {
+      padding: var(--space-2) var(--space-4);
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--color-bg);
+      color: var(--color-text-muted);
+      font-family: var(--font-body);
+      box-shadow: var(--shadow-neu-sm);
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      box-shadow: var(--shadow-neu);
+      color: var(--color-text);
+    }
+
+    .filter-btn--active {
+      box-shadow: var(--shadow-neu-pressed);
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       FORMULARIO — Campos hundidos
+    ============================================================ */
+    .form__body {
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .form-group__label {
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-text-muted);
+    }
+
+    /* Campos hundidos: inset shadow */
+    .form-group__input,
+    .form-group__select,
+    .form-group__textarea {
+      width: 100%;
+      padding: var(--space-3) var(--space-4);
+      border: none;
+      border-radius: var(--radius);
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: var(--font-size-sm);
+      box-shadow: var(--shadow-neu-inset);
+      outline: none;
+      transition: box-shadow var(--transition);
+    }
+
+    .form-group__input:focus,
+    .form-group__select:focus,
+    .form-group__textarea:focus {
+      box-shadow:
+        inset 4px 4px 10px var(--shadow-dark),
+        inset -4px -4px 10px var(--shadow-light),
+        0 0 0 2px var(--color-primary);
+    }
+
+    .form-group__textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-group__row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+    }
+
+    /* ============================================================
+       BOTONES — Extruidos, se hunden al presionar
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-6);
+      font-family: var(--font-body);
+      font-size: var(--font-size-sm);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--color-bg);
+      transition: all var(--transition);
+    }
+
+    .btn--primary {
+      color: var(--color-primary);
+      box-shadow: var(--shadow-neu);
+    }
+
+    .btn--primary:hover {
+      box-shadow:
+        8px 8px 18px var(--shadow-dark),
+        -8px -8px 18px var(--shadow-light);
+    }
+
+    .btn--primary:active {
+      box-shadow: var(--shadow-neu-pressed);
+    }
+
+    .btn--ghost {
+      color: var(--color-text-muted);
+      box-shadow: var(--shadow-neu-sm);
+    }
+
+    .btn--ghost:hover {
+      color: var(--color-text);
+    }
+
+    .btn--ghost:active {
+      box-shadow: var(--shadow-neu-pressed);
+    }
+
+    .btn--full { width: 100%; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--color-bg);
+      box-shadow: 0 -4px 12px var(--shadow-dark);
+      padding: var(--space-6) var(--space-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .footer__brand {
+      font-size: var(--font-size-sm);
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .footer__meta {
+      font-size: var(--font-size-xs);
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+    }
+
+    .footer__links {
+      display: flex;
+      gap: var(--space-6);
+      list-style: none;
+    }
+
+    .footer__links a {
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .footer__links a:hover { color: var(--color-primary); }
+
+    /* ============================================================
+       STYLE BADGE
+    ============================================================ */
+    .style-badge {
+      position: fixed;
+      bottom: var(--space-6);
+      right: var(--space-6);
+      background: var(--color-bg);
+      color: var(--color-primary);
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      box-shadow: var(--shadow-neu);
+      z-index: 200;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .main { padding: var(--space-4); }
+      .stats { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+      .nav__links { display: none; }
+      .nav__username { display: none; }
+      .page-header { flex-direction: column; }
+    }
+  
